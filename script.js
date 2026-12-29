@@ -1,0 +1,33 @@
+const menuButton = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.site-nav');
+
+menuButton?.addEventListener('click', () => {
+  const open = menuButton.getAttribute('aria-expanded') === 'true';
+  menuButton.setAttribute('aria-expanded', String(!open));
+  menuButton.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+  nav.classList.toggle('open', !open);
+  document.body.classList.toggle('menu-open', !open);
+});
+
+nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+  menuButton.setAttribute('aria-expanded', 'false');
+  menuButton.setAttribute('aria-label', 'Open menu');
+  nav.classList.remove('open');
+  document.body.classList.remove('menu-open');
+}));
+
+document.querySelector('#year').textContent = new Date().getFullYear();
+
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+} else {
+  document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+}
