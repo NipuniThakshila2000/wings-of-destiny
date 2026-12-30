@@ -602,8 +602,8 @@ h1,h2{font-family:var(--serif);font-size:50px;font-weight:500;letter-spacing:-.0
 
 /* Place the faint reader artwork below the quote attribution on the left. */
 .reader-section{position:relative;isolation:isolate}
-.reader-section::before{content:"";position:absolute;z-index:0;left:-220px;top:-45px;width:clamp(380px,44vw,600px);aspect-ratio:1251/372;background:url('assets/readers-section-background.png') center/contain no-repeat;opacity:.12;pointer-events:none}
+.reader-section::before{content:"";position:absolute;z-index:0;left:-220px;top:-105px;width:clamp(380px,44vw,600px);aspect-ratio:1251/372;background:url('assets/readers-section-background.png') center/contain no-repeat;opacity:.12;pointer-events:none}
 .reader-card,.reader-art{z-index:1}
 @media(max-width:900px){
-  .reader-section::before{left:-24px;top:-24px;width:clamp(300px,74vw,420px);opacity:.1}
+  .reader-section::before{left:-24px;top:-35px;width:clamp(300px,74vw,420px);opacity:.1}
 }
