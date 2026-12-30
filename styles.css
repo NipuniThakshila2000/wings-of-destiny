@@ -593,10 +593,10 @@ h1,h2{font-family:var(--serif);font-size:50px;font-weight:500;letter-spacing:-.0
 .about-book-collage{width:100%;height:auto;aspect-ratio:2323/2145}
 .about-book-artwork{width:100%;height:100%;object-fit:contain}
 
-/* Place the translucent artwork in the open space left of the reader note. */
+/* Place the translucent artwork in the open space right of the reader note. */
 .reader-section{position:relative;isolation:isolate}
-.reader-section::before{content:"";position:absolute;z-index:0;left:-16%;top:34%;width:56%;height:40%;background:url('assets/readers-section-background.png') left top/contain no-repeat;opacity:.12;pointer-events:none}
+.reader-section::before{content:"";position:absolute;z-index:0;right:-12%;top:34%;width:56%;height:40%;background:url('assets/readers-section-background.png') right center/contain no-repeat;opacity:.12;pointer-events:none}
 .reader-card,.reader-art{z-index:1}
 @media(max-width:900px){
-  .reader-section::before{left:-4%;top:24px;width:70%;height:130px;opacity:.08}
+  .reader-section::before{right:-4%;top:52%;width:70%;height:130px;opacity:.08}
 }
