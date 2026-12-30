@@ -31,8 +31,6 @@ window.matchMedia('(min-width: 901px)').addEventListener('change', event => {
   if (event.matches) closeMenu();
 });
 
-document.querySelector('#year').textContent = new Date().getFullYear();
-
 // Match the reference page's upward float-in entrances without changing layout transforms.
 const motionSelectors = [
   ['.hero-copy > *, .hero-art', 1200],

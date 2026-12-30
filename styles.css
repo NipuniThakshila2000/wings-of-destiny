@@ -376,7 +376,7 @@ h1,h2{font-family:var(--serif);font-size:50px;font-weight:500;letter-spacing:-.0
 .paper-note p{line-height:1.32}
 
 /* The supplied translucent artwork softly textures the story's right side. */
-.manual-section::before{content:"";position:absolute;z-index:0;right:-3%;top:220px;width:32%;height:55%;background:url('assets/story-right-texture.png') right center/contain no-repeat;opacity:.08;pointer-events:none}
+.manual-section::before{content:"";position:absolute;z-index:0;right:-3%;top:350px;width:50%;height:45%;background:url('assets/service-section-background-new.png') right center/contain no-repeat;opacity:.18;pointer-events:none}
 .manual-section>h2{position:relative;z-index:1}
 .manual-layout{z-index:1}
 @media(max-width:700px){
@@ -385,7 +385,7 @@ h1,h2{font-family:var(--serif);font-size:50px;font-weight:500;letter-spacing:-.0
   .hero-art{inset:420px 0 0}
   .hero-card{height:850px}
   .manual-section>h2,.journey-copy h2,.reader-card h2,.book-info h2,.author-copy h2,.about-book-copy h2,.final-book h2{font-size:clamp(38px,9vw,50px)}
-  .manual-section::before{right:-5%;top:230px;width:48%;height:35%;opacity:.08}
+  .manual-section::before{right:-5%;width:48%;opacity:.15}
 }
 
 /* Use the supplied author portrait collage as a single image. */
@@ -459,7 +459,6 @@ h1,h2{font-family:var(--serif);font-size:50px;font-weight:500;letter-spacing:-.0
   .footer-nav-links{gap:14px 20px}
   .footer-nav-links a{font-size:14px}
   .footer-bottom{display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:start}
-  .footer-bottom p:nth-child(2){grid-column:1;grid-row:2}
   .footer-bottom a{grid-column:2;grid-row:1}
 }
 
@@ -504,7 +503,7 @@ h1,h2{font-family:var(--serif);font-size:50px;font-weight:500;letter-spacing:-.0
   .manual-collage img{width:100%;height:auto}
   .manual-copy{order:1;position:static;width:100%;max-width:none;padding:0;font-size:17px;line-height:1.5}
   .manual-copy p,.manual-copy p:nth-child(2),.manual-copy p:nth-child(3){position:static;width:auto;max-width:65ch;margin:0 0 18px;line-height:1.5}
-  .manual-section::before{top:auto;bottom:0;right:-8%;width:42%;height:35%;opacity:.06}
+  .manual-section::before{top:35%;right:-8%;bottom:auto;width:60%;height:30%;background-position:right center;background-size:contain;opacity:.12}
   .panorama{height:auto;aspect-ratio:16/9}
   .panorama img{width:100%;height:100%;object-fit:cover}
   .journey-section{display:flex;flex-direction:column;height:auto;min-height:0;padding:72px 0;gap:24px}
@@ -568,7 +567,7 @@ h1,h2{font-family:var(--serif);font-size:50px;font-weight:500;letter-spacing:-.0
   .about-book-collage{height:310px}
   .footer-inner{width:calc(100% - 36px)}
   .footer-bottom{grid-template-columns:1fr;gap:10px}
-  .footer-bottom p:nth-child(2),.footer-bottom a{grid-column:auto;grid-row:auto}
+  .footer-bottom a{grid-column:auto;grid-row:auto}
 }
 @media(max-width:360px){
   .footer-brand-link{font-size:21px}
@@ -590,8 +589,16 @@ h1,h2{font-family:var(--serif);font-size:50px;font-weight:500;letter-spacing:-.0
 }
 
 /* Show the supplied About the Book collage as a complete image. */
-.about-book-collage{width:100%;height:auto;aspect-ratio:2323/2145}
+.about-book-collage{width:100%;height:auto;aspect-ratio:2411/2652}
 .about-book-artwork{width:100%;height:100%;object-fit:contain}
+
+/* Supplied artwork behind the right side of the footer. */
+.site-footer{overflow:hidden}
+.site-footer::after{content:"";position:absolute;top:0;right:0;width:min(62vw,900px);height:100%;background:url('assets/footer-right-background.png') center/cover no-repeat;filter:invert(1);opacity:.18;mask-image:linear-gradient(90deg,transparent 0%,#000 28%);pointer-events:none}
+.footer-inner{position:relative;z-index:1}
+@media(max-width:900px){
+  .site-footer::after{top:auto;bottom:0;width:100%;height:55%;opacity:.13;mask-image:linear-gradient(180deg,transparent 0%,#000 35%)}
+}
 
 /* Place the translucent artwork in the open space right of the reader note. */
 .reader-section{position:relative;isolation:isolate}
