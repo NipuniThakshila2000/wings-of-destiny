@@ -577,3 +577,15 @@ h1,h2{font-family:var(--serif);font-size:50px;font-weight:500;letter-spacing:-.0
   .footer-nav-links a{font-size:13px}
 }
 
+/* Keep the supplied cockpit collage intact at every viewport size. */
+.journey-section{grid-template-columns:minmax(0,58%) minmax(0,38%);gap:4%;height:auto;min-height:640px;padding-block:72px;align-items:center}
+.journey-collage{width:100%;height:auto;aspect-ratio:3508/2480}
+.journey-artwork{width:100%;height:100%;object-fit:contain}
+@media(min-width:901px) and (max-width:1200px){
+  .journey-section{grid-template-columns:minmax(0,52%) minmax(0,44%)}
+}
+@media(max-width:900px){
+  .journey-section{min-height:0}
+  .journey-collage{height:auto;aspect-ratio:3508/2480}
+}
+
