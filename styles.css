@@ -600,10 +600,11 @@ h1,h2{font-family:var(--serif);font-size:50px;font-weight:500;letter-spacing:-.0
   .site-footer::after{top:auto;bottom:0;width:100%;height:55%;opacity:.13;mask-image:linear-gradient(180deg,transparent 0%,#000 35%)}
 }
 
-/* Place the translucent artwork in the open space right of the reader note. */
+/* Let the translucent artwork span the left side and the gray reader note. */
 .reader-section{position:relative;isolation:isolate}
-.reader-section::before{content:"";position:absolute;z-index:0;right:-22%;top:34%;width:56%;height:40%;background:url('assets/readers-section-background.png') right center/contain no-repeat;opacity:.12;pointer-events:none}
+.reader-section::before{content:"";position:absolute;z-index:0;left:-12%;top:0;width:62%;height:100%;background:url('assets/readers-section-background.png') center/cover no-repeat;opacity:.12;pointer-events:none}
 .reader-card,.reader-art{z-index:1}
+.reader-card{background-image:linear-gradient(rgba(233,236,239,.88),rgba(233,236,239,.88)),url('assets/readers-section-background.png');background-position:center;background-size:cover;background-repeat:no-repeat}
 @media(max-width:900px){
-  .reader-section::before{right:-12%;top:52%;width:70%;height:130px;opacity:.08}
+  .reader-section::before{left:-4%;right:auto;top:0;width:100%;height:56%;opacity:.08}
 }
