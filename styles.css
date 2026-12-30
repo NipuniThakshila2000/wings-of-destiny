@@ -371,8 +371,8 @@ p{line-height:1.45}
 h1,h2{font-family:var(--serif);font-size:50px;font-weight:500;letter-spacing:-.025em}
 .hero-copy h1,.manual-section>h2,.journey-copy h2,.reader-card h2,.book-info h2,.author-copy h2,.about-book-copy h2,.final-book h2{font-size:50px}
 .hero-copy>p,.manual-copy p,.journey-copy p,.journey-copy .journey-lead,.reader-card p,.book-info p,.author-copy p,.final-book p,.about-book-copy li{font-family:var(--sans);font-size:17px}
-.quote-section blockquote,.paper-note p{font-family:var(--quote);font-size:25px;font-weight:400;font-style:normal}
-.quote-section blockquote{line-height:1.45}
+.paper-note p{font-family:var(--quote);font-size:25px;font-weight:400;font-style:normal}
+.quote-section blockquote{font-family:'Linotype Didot','Bodoni Moda',Didot,'Bodoni MT',Georgia,serif;font-size:25px;font-weight:400;font-style:italic;line-height:1.45}
 .paper-note p{line-height:1.32}
 
 /* The supplied translucent artwork softly textures the story's right side. */
@@ -427,3 +427,153 @@ h1,h2{font-family:var(--serif);font-size:50px;font-weight:500;letter-spacing:-.0
   .manual-copy{order:0;padding:0;max-width:none}
   .manual-collage{order:1;margin-top:15px}
 }
+
+/* Footer */
+.site-footer{position:relative;display:block;min-height:0;padding:0;background:radial-gradient(circle at 8% 0%,#1b3957 0,transparent 35%),#102339;border-top:3px solid #caa65b;color:#fff;font-family:var(--sans)}
+.footer-inner{width:min(100% - 100px,1180px);margin-inline:auto;padding:62px 0 28px}
+.footer-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:80px;padding-bottom:56px}
+.footer-brand-link{display:inline-flex;align-items:center;gap:16px;color:#e7c36f;font-family:var(--serif);font-size:29px;line-height:1.05;letter-spacing:-.02em}
+.footer-symbol{font-family:Georgia,serif;font-size:48px;line-height:1;color:#d7ad49}
+.footer-brand-link small{display:block;margin-top:9px;color:#bfcdd8;font:600 10px/1 var(--sans);letter-spacing:.24em}
+.footer-brand p{margin:29px 0 0 64px;color:#e4ebef;font-family:var(--serif);font-size:20px;line-height:1.35}
+.footer-nav h2{margin:3px 0 24px;color:#d7ad49;font:600 11px/1 var(--sans);letter-spacing:.25em;text-transform:uppercase}
+.footer-nav-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 32px}
+.footer-nav-links a{width:max-content;max-width:100%;color:#e5edf3;font-size:15px;line-height:1.3;transition:color .2s}
+.footer-nav-links a:hover,.footer-bottom a:hover{color:#e7c36f}
+.site-footer a:focus-visible{outline:2px solid #e7c36f;outline-offset:5px}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:22px;border-top:1px solid #ffffff36;color:#aebdca;font-size:12px}
+.footer-bottom p{margin:0;line-height:1.4}
+.footer-bottom a{color:#e7c36f;white-space:nowrap;transition:color .2s}
+@media(min-width:701px) and (max-width:1100px){
+  .footer-inner{width:calc(100% - 70px)}
+  .footer-main{grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:40px}
+}
+@media(max-width:700px){
+  .footer-inner{width:calc(100% - 44px);padding:45px 0 26px}
+  .footer-main{grid-template-columns:1fr;gap:42px;padding-bottom:42px}
+  .footer-brand-link{gap:12px;font-size:25px}
+  .footer-symbol{font-size:40px}
+  .footer-brand-link small{font-size:8px}
+  .footer-brand p{margin:24px 0 0 52px;font-size:18px}
+  .footer-nav h2{margin-bottom:20px}
+  .footer-nav-links{gap:14px 20px}
+  .footer-nav-links a{font-size:14px}
+  .footer-bottom{display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:start}
+  .footer-bottom p:nth-child(2){grid-column:1;grid-row:2}
+  .footer-bottom a{grid-column:2;grid-row:1}
+}
+
+/* Responsive editorial layout: keep the reference's spacing and image hierarchy. */
+.hero-copy,.manual-copy,.journey-copy,.reader-card,.book-info,.author-copy,.about-book-copy{min-width:0}
+@media(min-width:901px) and (max-width:1200px){
+  .page-width{width:calc(100% - 64px)}
+  .hero-card{width:calc(100% - 64px)}
+  .hero-copy{left:5%;width:48%}
+  .hero-kicker{flex-wrap:wrap;white-space:normal}
+  .hero-art{inset:0 0 0 50%}
+  .hero-art .hero-composition{top:8%;height:84%}
+  .reader-section{grid-template-columns:minmax(0,44%) minmax(0,52%);gap:4%;height:auto;min-height:0;padding-block:75px}
+  .reader-card{width:100%;height:auto;min-height:0;margin-left:0;padding:60px 26px 48px}
+  .reader-art{height:430px}
+  .author-section{height:auto;min-height:0;padding-block:80px}
+  .about-book-section{height:auto;min-height:0;padding-block:80px}
+}
+@media(max-width:900px){
+  .page-width{width:min(calc(100% - 48px),760px)}
+  .site-header{height:72px;padding-inline:clamp(18px,4vw,32px)}
+  .menu-toggle{display:flex;flex-direction:column;justify-content:center;gap:6px;width:44px;height:44px;padding:8px;background:none;border:0;z-index:30;cursor:pointer}
+  .menu-toggle span{display:block;width:28px;height:2px;background:#fff}
+  .site-nav{position:fixed;inset:0;width:100%;height:100dvh;padding:85px 24px 35px;border-radius:0;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;overflow-y:auto;font-size:20px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+  .site-nav.open{opacity:1;visibility:visible}
+  .site-nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 12px}
+  .hero-area{padding:0 0 52px;background:#fff}
+  .hero-card{display:flex;flex-direction:column;width:min(calc(100% - 32px),760px);height:auto;min-height:0;overflow:hidden}
+  .hero-copy{position:relative;left:auto;top:auto;width:100%;padding:clamp(28px,6vw,46px) clamp(24px,6vw,46px) 12px}
+  .hero-kicker{flex-wrap:wrap;gap:9px 12px;white-space:normal;margin-bottom:22px}
+  .hero-kicker b{font-size:clamp(12px,2.2vw,15px)}
+  .hero-copy h1{font-size:clamp(38px,7vw,50px);line-height:1.02;margin-bottom:18px}
+  .hero-copy h2{font-size:clamp(20px,3.8vw,28px);line-height:1.15;white-space:normal;margin-bottom:18px}
+  .hero-copy>p{font-size:17px;line-height:1.45;max-width:550px}
+  .hero-copy .hero-status{margin:16px 0 25px}
+  .hero-art{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:3508/2480;overflow:hidden}
+  .hero-art .hero-composition{position:static;display:block;width:100%;max-width:100%;height:100%;object-fit:contain;transform:none}
+  .manual-section{height:auto;min-height:0;padding:62px 0 64px}
+  .manual-section>h2{font-size:clamp(38px,6vw,50px);margin-bottom:30px}
+  .manual-layout{display:flex;flex-direction:column;gap:24px;min-height:0}
+  .manual-collage{order:0;position:relative;top:auto;left:auto;width:100%;height:auto;margin:0}
+  .manual-collage img{width:100%;height:auto}
+  .manual-copy{order:1;position:static;width:100%;max-width:none;padding:0;font-size:17px;line-height:1.5}
+  .manual-copy p,.manual-copy p:nth-child(2),.manual-copy p:nth-child(3){position:static;width:auto;max-width:65ch;margin:0 0 18px;line-height:1.5}
+  .manual-section::before{top:auto;bottom:0;right:-8%;width:42%;height:35%;opacity:.06}
+  .panorama{height:auto;aspect-ratio:16/9}
+  .panorama img{width:100%;height:100%;object-fit:cover}
+  .journey-section{display:flex;flex-direction:column;height:auto;min-height:0;padding:72px 0;gap:24px}
+  .journey-copy{order:0;padding:0;transform:none}
+  .journey-copy h2{font-size:clamp(38px,6vw,50px);margin-bottom:22px}
+  .journey-copy p,.journey-copy .journey-lead{font-size:17px;line-height:1.45;max-width:65ch;margin-bottom:18px}
+  .journey-collage{order:1;position:relative;width:100%;height:clamp(340px,68vw,480px);flex:none;margin-inline:auto}
+  .journey-map{left:6%;top:6%;width:56%;height:59%}
+  .journey-rugby{left:49%;top:18%;width:44%;height:51%}
+  .journey-cockpit{left:17%;top:65%;width:53%;height:30%}
+  .journey-ring{left:66%;top:61%;width:25%;height:auto;aspect-ratio:1}
+  .quote-section{height:auto;min-height:0;padding:42px 0 50px}
+  .quote-section blockquote{font-size:clamp(21px,3.3vw,25px);line-height:1.45;margin:0 auto 26px}
+  .reader-section{display:flex;flex-direction:column;align-items:stretch;gap:24px;height:auto;min-height:0;padding:72px 0}
+  .reader-card{width:100%;height:auto;min-height:0;margin:0;padding:48px clamp(24px,5vw,42px) 40px}
+  .reader-card h2{font-size:clamp(38px,6vw,50px)}
+  .reader-card p{font-size:17px;max-width:60ch}
+  .reader-art{width:100%;height:clamp(300px,58vw,430px)}
+  .get-book-row{display:flex;flex-direction:column;gap:20px;height:auto;min-height:0;padding:68px 0 80px}
+  .book-display{height:auto;min-height:0;width:100%;margin:0;align-items:center;justify-content:center}
+  .display-book{width:min(72vw,340px);max-width:100%;height:auto;transform:none}
+  .book-info{position:static;width:100%;max-width:580px;margin-inline:auto;transform:none;text-align:center}
+  .book-info h3{width:auto;margin-inline:auto}
+  .author-section{display:flex;flex-direction:column;align-items:stretch;gap:22px;height:auto;min-height:0;padding:72px 0}
+  .author-collage{width:100%;height:auto;aspect-ratio:5064/3862;flex:none}
+  .author-copy{transform:none}
+  .author-copy h2{font-size:clamp(38px,6vw,50px)}
+  .author-copy p{font-size:17px;line-height:1.5}
+  .about-book-section{display:flex;flex-direction:column;align-items:stretch;gap:20px;height:auto;min-height:0;padding:72px 0}
+  .about-book-copy{padding:0;transform:none}
+  .about-book-copy h2{font-size:clamp(38px,6vw,50px);margin-bottom:28px}
+  .about-book-copy li{font-size:17px;line-height:1.5}
+  .about-book-collage{width:100%;height:clamp(300px,65vw,440px)}
+  .about-map{left:3%;top:0;width:73%;height:86%}
+  .about-cockpit{right:0;top:40%;width:43%;height:44%}
+  .about-wreath{left:0;bottom:0;width:33%;height:34%}
+  .final-book{height:auto;min-height:0;padding:55px 24px 70px}
+  .final-book h2{font-size:clamp(38px,6vw,50px)}
+  .final-book h3{font-size:clamp(22px,4vw,30px)}
+  .footer-inner{width:min(calc(100% - 48px),760px)}
+  .footer-main{grid-template-columns:1fr;gap:40px}
+}
+@media(max-width:480px){
+  .page-width{width:calc(100% - 36px)}
+  .hero-card{width:calc(100% - 20px)}
+  .hero-copy{padding:28px 22px 10px}
+  .hero-kicker span{font-size:12px;padding:8px 14px}
+  .hero-copy h1{font-size:clamp(36px,9vw,44px)}
+  .hero-copy h2{font-size:clamp(20px,5.4vw,25px)}
+  .hero-copy>p{font-size:16px}
+  .hero-art{height:clamp(330px,105vw,440px);aspect-ratio:auto}
+  .hero-art .hero-composition{object-fit:cover;object-position:65% center}
+  .manual-section{padding-block:52px}
+  .manual-section>h2{margin-bottom:24px}
+  .journey-section,.reader-section,.author-section,.about-book-section{padding-block:58px}
+  .journey-collage{height:340px}
+  .reader-card{padding:38px 24px 32px}
+  .reader-art{height:300px}
+  .book-info h3{font-size:22px}
+  .author-copy h3{font-size:25px}
+  .about-book-collage{height:310px}
+  .footer-inner{width:calc(100% - 36px)}
+  .footer-bottom{grid-template-columns:1fr;gap:10px}
+  .footer-bottom p:nth-child(2),.footer-bottom a{grid-column:auto;grid-row:auto}
+}
+@media(max-width:360px){
+  .footer-brand-link{font-size:21px}
+  .footer-symbol{font-size:34px}
+  .footer-brand p{margin-left:46px}
+  .footer-nav-links a{font-size:13px}
+}
+

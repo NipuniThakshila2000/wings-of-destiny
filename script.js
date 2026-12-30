@@ -1,20 +1,35 @@
 const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.site-nav');
 
+const closeMenu = () => {
+  menuButton?.setAttribute('aria-expanded', 'false');
+  menuButton?.setAttribute('aria-label', 'Open menu');
+  nav?.classList.remove('open');
+  document.body.classList.remove('menu-open');
+};
+
 menuButton?.addEventListener('click', () => {
   const open = menuButton.getAttribute('aria-expanded') === 'true';
+  if (open) {
+    closeMenu();
+    return;
+  }
   menuButton.setAttribute('aria-expanded', String(!open));
-  menuButton.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
-  nav.classList.toggle('open', !open);
-  document.body.classList.toggle('menu-open', !open);
+  menuButton.setAttribute('aria-label', 'Close menu');
+  nav?.classList.add('open');
+  document.body.classList.add('menu-open');
 });
 
-nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  menuButton.setAttribute('aria-expanded', 'false');
-  menuButton.setAttribute('aria-label', 'Open menu');
-  nav.classList.remove('open');
-  document.body.classList.remove('menu-open');
-}));
+nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav?.classList.contains('open')) {
+    closeMenu();
+    menuButton?.focus();
+  }
+});
+window.matchMedia('(min-width: 901px)').addEventListener('change', event => {
+  if (event.matches) closeMenu();
+});
 
 document.querySelector('#year').textContent = new Date().getFullYear();
 
