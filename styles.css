@@ -376,7 +376,7 @@ h1,h2{font-family:var(--serif);font-size:50px;font-weight:500;letter-spacing:-.0
 .paper-note p{line-height:1.32}
 
 /* The supplied translucent artwork softly textures the story's right side. */
-.manual-section::before{content:"";position:absolute;z-index:0;right:-3%;top:350px;width:50%;height:45%;background:url('assets/service-section-background-new.png') right center/contain no-repeat;opacity:.18;pointer-events:none}
+.manual-section::before{content:"";position:absolute;z-index:0;right:-3%;top:350px;width:50%;height:45%;background:url('assets/service-section-background-latest.png') right center/contain no-repeat;opacity:.18;pointer-events:none}
 .manual-section>h2{position:relative;z-index:1}
 .manual-layout{z-index:1}
 @media(max-width:700px){
@@ -599,6 +599,9 @@ h1,h2{font-family:var(--serif);font-size:50px;font-weight:500;letter-spacing:-.0
 @media(max-width:900px){
   .site-footer::after{top:auto;bottom:0;width:100%;height:55%;opacity:.13;mask-image:linear-gradient(180deg,transparent 0%,#000 35%)}
 }
+
+/* Flight trails fill the white space beneath the Get the Book details. */
+.book-flight-trails{display:block;width:min(100%,620px);height:auto;object-fit:contain;margin:26px auto 0;opacity:.05;pointer-events:none}
 
 /* Place the faint reader artwork below the quote attribution on the left. */
 .reader-section{position:relative;isolation:isolate}

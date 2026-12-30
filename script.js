@@ -39,7 +39,7 @@ const motionSelectors = [
   ['.journey-collage, .journey-copy > *', 1400],
   ['.quote-section blockquote, .quote-section p', 1200],
   ['.reader-card, .reader-map, .reader-medals', 1600],
-  ['.book-display, .book-info > *', 1400],
+  ['.book-display, .book-info > *:not(.book-flight-trails)', 1400],
   ['.author-collage, .author-copy > *', 1600],
   ['.about-book-copy h2, .about-book-copy li, .about-book-collage', 1400],
   ['.final-book > *, .site-footer', 1200],
