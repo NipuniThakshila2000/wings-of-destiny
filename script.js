@@ -18,16 +18,40 @@ nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => 
 
 document.querySelector('#year').textContent = new Date().getFullYear();
 
-if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+// Match the reference page's upward float-in entrances without changing layout transforms.
+const motionSelectors = [
+  ['.hero-copy > *, .hero-art', 1200],
+  ['.manual-section > h2, .manual-collage, .manual-copy p', 1400],
+  ['.panorama img', 1600],
+  ['.journey-collage, .journey-copy > *', 1400],
+  ['.quote-section blockquote, .quote-section p', 1200],
+  ['.reader-card, .reader-map, .reader-medals', 1600],
+  ['.book-display, .book-info > *', 1400],
+  ['.author-collage, .author-copy > *', 1600],
+  ['.about-book-copy h2, .about-book-copy li, .about-book-collage', 1400],
+  ['.final-book > *, .site-footer', 1200],
+];
+
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!reducedMotion && 'IntersectionObserver' in window) {
+  const motionElements = new Set();
+  motionSelectors.forEach(([selector, duration]) => {
+    document.querySelectorAll(selector).forEach((element) => {
+      element.dataset.motion = 'float-in';
+      element.style.setProperty('--motion-duration', `${duration}ms`);
+      motionElements.add(element);
+    });
+  });
+
   const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
+    entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) {
+        target.classList.add('visible');
+        observer.unobserve(target);
       }
     });
-  }, { threshold: 0.1 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-} else {
-  document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+  }, { threshold: 0.12, rootMargin: '0px 0px -5% 0px' });
+
+  motionElements.forEach(element => observer.observe(element));
+  document.documentElement.classList.add('motion-ready');
 }
