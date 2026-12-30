@@ -593,5 +593,10 @@ h1,h2{font-family:var(--serif);font-size:50px;font-weight:500;letter-spacing:-.0
 .about-book-collage{width:100%;height:auto;aspect-ratio:2323/2145}
 .about-book-artwork{width:100%;height:100%;object-fit:contain}
 
-/* The supplied translucent artwork sits behind the right-side reader imagery. */
-.reader-art{background:url('assets/readers-section-background.png') center/cover no-repeat}
+/* Place the translucent artwork in the open space left of the reader note. */
+.reader-section{position:relative;isolation:isolate}
+.reader-section::before{content:"";position:absolute;z-index:0;left:-16%;top:0;width:56%;height:40%;background:url('assets/readers-section-background.png') left top/contain no-repeat;pointer-events:none}
+.reader-card,.reader-art{z-index:1}
+@media(max-width:900px){
+  .reader-section::before{left:-4%;top:0;width:70%;height:130px}
+}
